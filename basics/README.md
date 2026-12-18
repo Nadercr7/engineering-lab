@@ -4,7 +4,7 @@
 
 Short Python exercises for numeric operations and string handling.
 
-Read one example at a time. Start with `python Math_Functions.py` or `python StringFunctions.py`. [Learning index](https://github.com/Nadercr7/Python-Projects)
+Read one example at a time. Start with `python Math_Functions.py` or `python StringFunctions.py`. [Learning index](../)
 
 ## Files
 
