@@ -1,7 +1,18 @@
-# Python-Projects
+![Python workbench](project-header.svg)
 
-### Welcome to the Python-Projects repository! This collection features a variety of projects developed using Python. Each project showcases different concepts, libraries, and applications, making it a valuable resource for Python learners and enthusiasts.
+# Python workbench
 
-## Overview
+Small games, utilities and notebooks for Python, Pandas and data exploration.
 
-### The projects in this repository cover a broad range of topics, from beginner-friendly applications to more advanced projects. Whether you're looking to enhance your skills in data analysis, web development, or automation, this repository provides practical examples to help you learn and grow.
+[Practice](https://github.com/Nadercr7/Python-Practice) · [Algorithms](https://github.com/Nadercr7/Python-Algorithms) · [NumPy](https://github.com/Nadercr7/Simple-Numpy-) · [Complexity](https://github.com/Nadercr7/Big_O_Notation)
+
+Start with [the number converter](NumberConverter/) or open one of the notebooks below. Games with desktop windows need a graphical session.
+
+## Files
+
+- [Nader's Python Cheat sheet.ipynb](Nader%27s%20Python%20Cheat%20sheet.ipynb)
+- [Nader's_Pandas_Cheat_Sheet.ipynb](Nader%27s_Pandas_Cheat_Sheet.ipynb)
+- [Nader's_PyGWalker_Cheat_Sheet.ipynb](Nader%27s_PyGWalker_Cheat_Sheet.ipynb)
+- [PingPongGame.py](PingPongGame.py)
+- [SimpleRock_Paper_Sissors.py](SimpleRock_Paper_Sissors.py)
+- [SnakeGame.py](SnakeGame.py)
