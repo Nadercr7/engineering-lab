@@ -1,3 +1,13 @@
+![Home simulator](project-header.svg)
+
+# Home simulator
+
+A desktop simulation of home monitoring events with a companion paper.
+
+Inspect the paper first. The Python GUI demonstrates simulated events. This repository does not establish the reliability of a physical alarm system.
+
+---
+
 # 🚨 Smart Home Guardian
 
 **Smart Home Guardian** is a Python-based home security system simulator with a modern GUI that allows users to monitor and control virtual motion sensors throughout a simulated home environment.
@@ -150,5 +160,3 @@ Faculty of Artificial Intelligence, Kafr Elsheikh University
 
 ## 📸 Screenshots
 ![Screenshot 2025-05-03 031553](https://github.com/user-attachments/assets/01b24ef7-508e-4a11-b29f-0b6f2c94ac25)
-
-
