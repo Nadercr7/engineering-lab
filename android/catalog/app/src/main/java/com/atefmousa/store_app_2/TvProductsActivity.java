@@ -18,15 +18,15 @@ public class TvProductsActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tv_products);
 
-        TvClass[] tv_products = {
-                new TvClass("Studio 43", 800, "43-inch display for smaller rooms.", R.drawable.tv1),
-                new TvClass("Lounge 55", 900, "55-inch display with a wide viewing angle.", R.drawable.tv2),
-                new TvClass("Cinema 65", 1000, "65-inch display for home cinema.", R.drawable.tv3)
+        Product[] tv_products = {
+                new Product("Studio 43", 800, "43-inch display for smaller rooms.", R.drawable.tv1),
+                new Product("Lounge 55", 900, "55-inch display with a wide viewing angle.", R.drawable.tv2),
+                new Product("Cinema 65", 1000, "65-inch display for home cinema.", R.drawable.tv3)
         };
 
         RecyclerView recyclerView = findViewById(R.id.recylcerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(new TvProductsAdapter(tv_products));
+        recyclerView.setAdapter(new ProductAdapter(tv_products, R.layout.single_tv_design));
 
 
     }

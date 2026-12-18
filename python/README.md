@@ -11,9 +11,9 @@ Small games, utilities and notebooks for Python, Pandas and data exploration.
 | [Growth rates](complexity/) | Compare the cost of searching and sorting. |
 | [NumPy](numpy-notes/) | Combine a column and a row using broadcasting. |
 
-Run `python -m unittest discover -s algorithms -v` from the repository root.
+Run `python -m unittest discover -s algorithms -v` from this directory.
 
-Start with [the number converter](NumberConverter) with `python NumberConverter` on a machine with Tk, or open one of the notebooks below. Games with desktop windows need a graphical session.
+Run [the number converter](NumberConverter) using `python NumberConverter` on a machine with Tk, or open one of the notebooks below. Games with desktop windows need a graphical session.
 
 ## Files
 

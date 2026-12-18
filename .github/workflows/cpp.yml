@@ -5,6 +5,9 @@ permissions:
 jobs:
   examples:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cpp
     steps:
       - uses: actions/checkout@v4
       - name: Compile all programs and check input handling

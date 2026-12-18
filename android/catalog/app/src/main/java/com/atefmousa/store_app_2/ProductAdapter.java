@@ -10,28 +10,29 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.TvViewHolder> {
+public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
 
-    protected int rowLayout() { return R.layout.single_tv_design; }
+    private final int rowLayout;
 
-    private final TvClass[] tv_products;
+    private final Product[] products;
 
-    public TvProductsAdapter(TvClass[] tv_products) {
-        this.tv_products = tv_products;
+    public ProductAdapter(Product[] products, int rowLayout) {
+        this.rowLayout = rowLayout;
+        this.products = products;
     }
 
     @NonNull
     @Override
-    public TvViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(rowLayout(),parent,false);
+    public ProductViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(rowLayout, parent, false);
 
-        return new TvViewHolder(view);
+        return new ProductViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull TvViewHolder holder, int position) {
-        holder.bind(tv_products[position]);
-        final TvClass product = tv_products[position];
+    public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
+        holder.bind(products[position]);
+        final Product product = products[position];
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -49,11 +50,11 @@ public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.Tv
 
     @Override
     public int getItemCount() {
-        return tv_products.length;
+        return products.length;
     }
 
 
-    static class TvViewHolder extends RecyclerView.ViewHolder {
+    static class ProductViewHolder extends RecyclerView.ViewHolder {
 
         ImageView image ;
         TextView name ;
@@ -61,17 +62,17 @@ public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.Tv
 
 
 
-        public TvViewHolder(@NonNull View itemView) {
+        public ProductViewHolder(@NonNull View itemView) {
             super(itemView);
             image = itemView.findViewById(R.id.tvImage);
             name = itemView.findViewById(R.id.tvName);
             price = itemView.findViewById(R.id.tvPrice);
         }
 
-        public void bind(TvClass tvClass){
-            image.setImageResource(tvClass.getImage_id());
-            name.setText(tvClass.getName());
-            price.setText(java.text.NumberFormat.getCurrencyInstance(java.util.Locale.US).format(tvClass.getPrice()));
+        public void bind(Product product){
+            image.setImageResource(product.getImageId());
+            name.setText(product.getName());
+            price.setText(product.formattedPrice());
 
         }
     }

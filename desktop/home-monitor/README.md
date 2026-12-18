@@ -47,8 +47,8 @@ Whether you're a developer, student, or enthusiast, this project helps you learn
 1. **Clone the repository** or download the ZIP:
 
 ```bash
-git clone https://github.com/Nadercr7/home_security_system.git
-cd smart-home-guardian
+git clone https://github.com/Nadercr7/engineering-lab.git
+cd engineering-lab/desktop/home-monitor
 ````
 
 2. **Install required dependencies**:
