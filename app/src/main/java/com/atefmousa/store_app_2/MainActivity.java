@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
-import android.widget.Toast;
+
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +22,7 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        String [] cgt={"Tvs","Phones"};
+        String [] cgt={"Televisions","Phones"};
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,cgt);
         ListView listview=findViewById(R.id.listView);
@@ -38,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
                     Intent intent = new Intent(MainActivity.this,TvProductsActivity.class);
                     startActivity(intent);
                 }else{
-                    Toast.makeText(MainActivity.this, "Phones", Toast.LENGTH_SHORT).show();
+                    startActivity(new Intent(MainActivity.this, PhoneProductsActivity.class));
                 }
 
             }

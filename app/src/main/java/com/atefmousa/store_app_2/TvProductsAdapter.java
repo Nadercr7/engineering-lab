@@ -12,7 +12,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.TvViewHolder> {
 
-    private TvClass [] tv_products ;
+    protected int rowLayout() { return R.layout.single_tv_design; }
+
+    private final TvClass[] tv_products;
 
     public TvProductsAdapter(TvClass[] tv_products) {
         this.tv_products = tv_products;
@@ -21,7 +23,7 @@ public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.Tv
     @NonNull
     @Override
     public TvViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.single_tv_design,parent,false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(rowLayout(),parent,false);
 
         return new TvViewHolder(view);
     }
@@ -29,13 +31,13 @@ public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.Tv
     @Override
     public void onBindViewHolder(@NonNull TvViewHolder holder, int position) {
         holder.bind(tv_products[position]);
-        int pos = holder.getBindingAdapterPosition();
+        final TvClass product = tv_products[position];
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
-                builder.setTitle(tv_products[pos].getName());
-                builder.setMessage(tv_products[pos].getDescription());
+                builder.setTitle(product.getName());
+                builder.setMessage(product.getDescription());
                 builder.setPositiveButton("OK", (dialog, which) -> dialog.dismiss());
                 builder.show();
 
@@ -69,7 +71,7 @@ public class TvProductsAdapter extends RecyclerView.Adapter<TvProductsAdapter.Tv
         public void bind(TvClass tvClass){
             image.setImageResource(tvClass.getImage_id());
             name.setText(tvClass.getName());
-            price.setText(String.valueOf(tvClass.getPrice()));
+            price.setText(java.text.NumberFormat.getCurrencyInstance(java.util.Locale.US).format(tvClass.getPrice()));
 
         }
     }
