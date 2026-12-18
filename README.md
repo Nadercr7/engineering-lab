@@ -1,14 +1,12 @@
-# Arduino-Line-following-robot
-### This project showcases the code and setup required to build a Line Following Robot using an Arduino. The robot autonomously follows a predefined path (typically a black line on a white surface) using sensors and motor controls.
-Overview
+![Following a line](project-header.svg)
 
-A line-following robot uses infrared (IR) sensors to detect a line and steer accordingly. The robot adjusts the speed and direction of its wheels based on sensor input, ensuring it stays on the track.
-Components
+# Following a line
 
-    Arduino Uno (or any compatible microcontroller)
-    L298N Motor Driver (to control the motors)
-    DC Motors (2 or 4 depending on the robot design)
-    Infrared (IR) Sensors (to detect the line)
-    Chassis (for mounting all components)
-    Wheels and Caster Wheels (for smooth movement)
-    Power Supply (batteries or an external power source)
+An Arduino line-following sketch with a wiring diagram and two sensor inputs.
+
+Open the sketch in Arduino IDE. Check pins 5 and 6 against the diagram and the sensor labels before testing. Compile for the actual board, then verify how each input changes the motor outputs.
+
+## Files
+
+- [line follower diagram.png](line%20follower%20diagram.png)
+- [Line_follower_robot_code.ino](Line_follower_robot_code.ino)
