@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
-#include <unistd.h> // For sleep function in Unix-based systems
+#include <thread>
+#include <chrono>
 
 #if defined(_WIN32) || defined(_WIN64)
 #include <windows.h>
@@ -101,7 +102,7 @@ int main() {
     while (true) {
         displayGrid(grid);
         evolve(grid);
-        usleep(200000); // Sleep for 200ms
+        std::this_thread::sleep_for(std::chrono::milliseconds(200)); // Sleep for 200ms
     }
 
     return 0;

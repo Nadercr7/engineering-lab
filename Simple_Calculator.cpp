@@ -10,12 +10,12 @@ int main()
         cout<<"2. Subtraction\n";
         cout<<"3. Multiplication\n";
         cout<<"4. Division\n";
-        cout<<"Enter Your Choice(1-4): ";
-        cin>>choice;
+        cout<<"5. Exit\nEnter Your Choice(1-5): ";
+        if (!(cin >> choice)) return 1;
         if(choice>=1 && choice<=4)
         {
             cout<<"\nEnter any two Numbers: ";
-            cin>>numOne>>numTwo;
+            if (!(cin >> numOne >> numTwo)) return 1;
         }
         switch(choice)
         {
@@ -37,7 +37,8 @@ int main()
                 cout<<"\nResult = "<<res<<endl;
                 break;
                 }
-                else cout << "Error"<<endl;
+                cout << "Cannot divide by zero" << endl;
+                break;
             case 5:
                 return 0;
             default:

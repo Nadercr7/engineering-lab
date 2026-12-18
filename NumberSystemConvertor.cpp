@@ -1,25 +1,10 @@
+#include <charconv>
 #include <iostream>
 #include <sstream>
 #include <iomanip>
 #include <algorithm>
 
 using namespace std;
-
-int convertToDecimal(string num, int base) {
-    int decimal = 0;
-    int power = 1;
-    for (int i = num.length() - 1; i >= 0; i--) {
-        int digitValue = 0;
-        if (isdigit(num[i])) {
-            digitValue = num[i] - '0';
-        } else {
-            digitValue = num[i] - 'A' + 10;
-        }
-        decimal += digitValue * power;
-        power *= base;
-    }
-    return decimal;
-}
 
 string convertFromDecimal(int num, int base) {
     stringstream ss;
@@ -45,17 +30,23 @@ int main() {
     cin >> num;
 
     cout << "Enter the base of the number: ";
-    cin >> fromBase;
+    if (!(cin >> fromBase)) return 1;
 
     cout << "Enter the base to convert: ";
-    cin >> toBase;
+    if (!(cin >> toBase)) return 1;
 
     if (fromBase < 2 || fromBase > 16 || toBase < 2 || toBase > 16) {
         cout << "Invalid base. Please enter a base between 2 and 16." << endl;
         return 1;
     }
 
-    int decimal = convertToDecimal(num, fromBase);
+    int decimal = 0;
+    const auto end = num.data() + num.size();
+    auto [next, error] = from_chars(num.data(), end, decimal, fromBase);
+    if (error != errc{} || next != end || num.front() == '-') {
+        cerr << "Expected a nonnegative integer within the signed int range for this base." << endl;
+        return 1;
+    }
     string result = convertFromDecimal(decimal, toBase);
 
     cout << "Converted number: " << result << endl;
