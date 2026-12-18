@@ -1,7 +1,12 @@
-# Python-Algorithms
+![Search and sort](project-header.svg)
 
-### Welcome to the Python-Algorithms repository! This collection features implementations of various algorithms in Python. The goal of this repository is to provide clear, efficient code examples that demonstrate how to implement and understand different algorithms.
+# Search and sort
 
-## Overview
+Binary search on sorted inputs and selection sort with edge-case tests.
 
-### This repository includes algorithms across various categories, allowing you to explore and learn how algorithms work through practical examples. Each implementation is designed to be easy to understand and modify, making it an excellent resource for both beginners and experienced programmers.
+Run `python -m unittest -v`. Binary search returns -1 for a missing value. Selection sort consumes the input list, so pass a copy if you need the original.
+
+## Files
+
+- [Binary_Search.py](Binary_Search.py)
+- [Selection_Sort.py](Selection_Sort.py)
