@@ -1,0 +1,20 @@
+name: Check console programs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile all programs and check input handling
+        shell: bash
+        run: |
+          for src in *.cpp codealpha/*.cpp; do
+            g++ -std=c++17 -Wall "$src" -o "$RUNNER_TEMP/$(basename "$src" .cpp)"
+          done
+          cd "$RUNNER_TEMP"
+          printf 'ff\n16\n2\n' | ./NumberSystemConvertor | grep -F 'Converted number: 11111111'
+          if printf '12\n2\n10\n' | ./NumberSystemConvertor; then exit 1; fi
+          if printf '999999999999999\n10\n2\n' | ./NumberSystemConvertor; then exit 1; fi
+          printf '4\n1 0\n1\n2 3\n5\n' | timeout 5 ./Simple_Calculator | grep -F 'Result = 5'
