@@ -11,13 +11,10 @@ def str_max(s1, s2):
 def str_length(s):
     # Returns the length of the string
     length = 0
+    # Only the count matters here.
     for _ in s:
         length += 1
     return length
-
-- The underscore `_` is used as a variable, but in Python, it conventionally indicates that the loop variable is not going to be used inside the loop. 
-"""It's a way of saying "I don't care about the value of this variable."""
-
 
 def str_concat(s1, s2):
     # Returns the concatenation of two strings
